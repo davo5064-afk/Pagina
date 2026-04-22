@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jóvenes por Cerritos - Préstamo de Equipo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* Paleta de Colores - Morado Fuerte */
+        :root {
+            --purple-dark: #4c1d95;  /* Morado muy oscuro para contrastes */
+            --purple-main: #7e22ce;  /* Morado fuerte principal */
+            --purple-light: #f3e8ff; /* Morado claro para fondos de selección */
+            --text-dark: #1f2937;
+            --bg-color: #f9fafb;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Barra de Navegación */
+        nav {
+            background-color: var(--purple-dark);
+            color: var(--white);
+            padding: 1rem 5%;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Cabecera (Hero) */
+        header {
+            background: linear-gradient(135deg, var(--purple-main) 0%, var(--purple-dark) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 3rem 20px 5rem 20px;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Contenedor del Formulario */
+        .container {
+            max-width: 700px;
+            margin: -50px auto 40px auto; /* Sube la tarjeta para solaparse con el fondo morado */
+            padding: 0 20px;
+        }
+
+        .form-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            border-top: 6px solid var(--purple-main);
+        }
+
+        .form-card h2 {
+            color: var(--purple-dark);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid var(--purple-light);
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label.title-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        /* Estilos de Inputs y Selects */
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--purple-main);
+            box-shadow: 0 0 0 3px rgba(126, 34, 206, 0.2);
+        }
+
+        /* Botones de Selección de Aparatos (Radio Buttons) */
+        .radio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--bg-color);
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .radio-option:hover {
+            border-color: var(--purple-main);
+            background-color: var(--purple-light);
+        }
+
+        .radio-option input[type="radio"] {
+            accent-color: var(--purple-main);
+            transform: scale(1.2);
+        }
+
+        /* Botón de Envío */
+        .btn-submit {
+            background-color: var(--purple-main);
+            color: var(--white);
+            border: none;
+            padding: 15px;
+            width: 100%;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background-color 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--purple-dark);
+        }
+
+        /* Pie de página */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <i class="fas fa-hands-holding-circle"></i>
+            Asociación de Jóvenes por Cerritos
+        </div>
+    </nav>
+
+    <header>
+        <h1>Solicitud de Apoyo Comunitario</h1>
+        <p>Sistema de préstamo de equipo ortopédico para nuestra comunidad.</p>
+    </header>
+
+    <main class="container">
+        <div class="form-card">
+            <h2><i class="fas fa-file-signature"></i> Formato de Solicitud</h2>
+            
+            <form action="#" method="POST">
+                
+                <div class="form-group">
+                    <label class="title-label">¿Qué aparato ortopédico requiere?</label>
+                    <div class="radio-grid">
+                        <label class="radio-option">
+                            <input type="radio" name="aparato" value="silla_ruedas" required>
+                            Silla de ruedas
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="aparato" value="muletas">
+                            Muletas
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="aparato" value="baston">
+                            Bastón
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="aparato" value="cama_hospital">
+                            Cama de hospital
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="aparato" value="andadera">
+                            Andadera
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="nombre" class="title-label">Nombre completo del solicitante</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Escriba el nombre de quien usará el equipo..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="domicilio" class="title-label">Domicilio completo</label>
+                    <input type="text" id="domicilio" name="domicilio" placeholder="Calle, Número, Colonia..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="tiempo" class="title-label">¿Por cuánto tiempo estimado ocupará el aparato?</label>
+                    <select id="tiempo" name="tiempo" required>
+                        <option value="" disabled selected>Seleccione el tiempo estimado...</option>
+                        <option value="1_semana">1 Semana</option>
+                        <option value="15_dias">15 Días</option>
+                        <option value="1_mes">1 Mes</option>
+                        <option value="2_3_meses">2 a 3 Meses</option>
+                        <option value="indefinido">Tiempo indefinido</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    Registrar Solicitud <i class="fas fa-arrow-right"></i>
+                </button>
+
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Asociación de Jóvenes por Cerritos. Área de Control de Inventarios.</p>
+    </footer>
+
+</body>
+</html>
